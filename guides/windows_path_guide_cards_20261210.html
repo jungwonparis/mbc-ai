@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>윈도우 환경변수 Path 등록 · 카드뉴스 8장</title>
+<style>
+@font-face{font-family:Pretendard;src:url("Pretendard-Regular.otf");font-weight:400}
+@font-face{font-family:Pretendard;src:url("Pretendard-Medium.otf");font-weight:500}
+@font-face{font-family:Pretendard;src:url("Pretendard-SemiBold.otf");font-weight:600}
+@font-face{font-family:Pretendard;src:url("Pretendard-Bold.otf");font-weight:700}
+@font-face{font-family:Pretendard;src:url("Pretendard-ExtraBold.otf");font-weight:800}
+@font-face{font-family:Pretendard;src:url("Pretendard-Black.otf");font-weight:900}
+
+:root{
+  --ink:#0F1723; --ink2:#28313F; --mut:#5D6878; --mut2:#8A94A4;
+  --line:#E3E7EE; --line2:#D3D9E2; --bg:#F7F8FA;
+  --blue:#0F6CBD; --blue-soft:#E8F1FB; --red:#D93A3A; --red-soft:#FDECEC;
+  --green:#0E8A5F; --green-soft:#E6F5EE; --amber:#B4570B; --amber-soft:#FDF1E2;
+  --mono:"Noto Sans Mono CJK KR", monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#9aa3af}
+body{font-family:Pretendard,"Noto Sans CJK KR",sans-serif;-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px}
+b,strong{font-weight:700}
+
+.card{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);
+  display:flex;flex-direction:column;padding:64px 64px 0;flex:none}
+.card:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(1100px 520px at 88% -8%, rgba(15,108,189,.07), transparent 68%),
+             radial-gradient(760px 420px at -10% 108%, rgba(15,108,189,.05), transparent 70%)}
+.card>*{position:relative;z-index:2}
+
+.top{display:flex;align-items:center;justify-content:space-between;height:30px;flex:none}
+.tag{display:flex;align-items:center;gap:11px;font:600 20px/1 Pretendard;color:#3E4A5B;letter-spacing:.02em}
+.tag i{width:11px;height:11px;border-radius:50%;background:var(--blue);display:block;font-style:normal}
+.tag.step i{width:auto;height:27px;border-radius:5px;background:var(--blue);color:#fff;
+  font:700 15px/27px Pretendard;letter-spacing:.1em;padding:0 10px}
+.pg{font:600 20px/1 Pretendard;color:var(--mut2);letter-spacing:.09em}
+
+h1{margin-top:22px;font:800 68px/1.17 Pretendard;letter-spacing:-.028em;color:var(--ink);flex:none}
+h1 .hl{color:var(--blue)}
+.sub{margin-top:16px;font:400 24px/1.5 Pretendard;color:var(--mut);flex:none}
+.sub b{color:var(--ink2);font-weight:700}
+.stage{margin-top:24px;flex:1;min-height:0;display:flex;flex-direction:column;gap:18px;
+  justify-content:space-between;position:relative}
+.stage.center{justify-content:center}
+
+.foot{margin-top:auto;height:72px;flex:none;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  font:500 19px/1 Pretendard;color:#98A2B3;letter-spacing:.01em}
+.foot .r{font-weight:700;color:#B4BCC8}
+
+/* ---------------------------------------------------------------- window chrome */
+.win{background:#fff;border:1px solid #C6CDD8;border-radius:12px;overflow:hidden;flex:none;position:relative;
+  box-shadow:0 22px 46px rgba(16,24,40,.15),0 3px 9px rgba(16,24,40,.07)}
+.tb{height:50px;display:flex;align-items:center;gap:11px;padding-left:16px;flex:none}
+.tb .ttl{font:500 20px/1 Pretendard;color:#333C4B;white-space:nowrap}
+.tb .ctrls{margin-left:auto;display:flex;height:100%}
+.tb .ctrls span{width:47px;display:grid;place-items:center;color:#4E5766;font:400 17px/1 Pretendard;font-style:normal}
+.tb.light{background:#F3F4F7;border-bottom:1px solid #E2E5EB}
+
+/* ---------------------------------------------------------------- terminal */
+.term{background:#012456;border-radius:12px;overflow:hidden;flex:none;position:relative;
+  box-shadow:0 22px 46px rgba(8,16,34,.36),0 3px 9px rgba(8,16,34,.22)}
+.term .tbar{height:46px;background:#1B1B1B;display:flex;align-items:flex-end;padding-left:14px;flex:none}
+.term .tab{background:#012456;color:#DDE7F5;font:400 18px/1 Pretendard;padding:9px 20px 10px;border-radius:7px 7px 0 0;
+  display:flex;align-items:center;gap:9px}
+.term .tab .dot{width:9px;height:9px;border-radius:50%;background:#3FB950;display:block}
+.term .ctrls{margin-left:auto;display:flex;align-self:center;height:46px;align-items:center}
+.term .ctrls span{width:46px;text-align:center;color:#9BA6B6;font-size:15px;font-style:normal}
+.term .body{background:#012456;padding:20px 26px 22px;font-family:var(--mono);font-size:19px;line-height:1.62;
+  color:#E9F0FA;white-space:pre;overflow:hidden;letter-spacing:-.005em}
+.term .body .p{color:#7FA9E0}
+.term .body .cmd{color:#FFFFFF}
+.term .body .err{color:#FF6B6B}
+.term .body .dim{color:#9DB6D8}
+.term .body .ok{color:#7BE0A8}
+.term .body .caret{background:#E9F0FA;color:#012456}
+
+/* ---------------------------------------------------------------- explorer */
+.expbar{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #E4E7EC;background:#fff}
+.expbar .nav{display:flex;gap:14px;color:#5A6473;font-size:20px}
+.expbar .crumb{flex:1;height:46px;border:1px solid #CFD5DE;border-radius:6px;display:flex;align-items:center;
+  padding:0 12px;gap:6px;background:#fff;font-size:20px;color:#25303F;overflow:hidden}
+.expbar .crumb span.sep{color:#98A2B3;font-size:16px}
+.expbar .crumb.sel{border-color:#0F6CBD;box-shadow:0 0 0 3px rgba(15,108,189,.16)}
+.expbar .sbox{width:170px;height:46px;border:1px solid #CFD5DE;border-radius:6px;display:flex;align-items:center;
+  gap:8px;padding:0 11px;color:#98A2B3;font-size:18px;background:#fff;flex:none}
+
+.lst{padding:0}
+.lst .hd{display:grid;grid-template-columns:1fr 236px 196px;align-items:center;height:42px;padding:0 16px;
+  border-bottom:1px solid #E4E7EC;color:#4C5666;font-size:18.5px;background:#FBFCFD}
+.lst .rw{display:grid;grid-template-columns:1fr 236px 196px;align-items:center;height:58px;padding:0 16px;
+  border-bottom:1px solid #F0F2F5;color:#1E2836;font-size:21px;white-space:nowrap}
+.lst .rw.on{background:#DFEDFB;outline:2px solid #0F6CBD;outline-offset:-2px}
+.lst .rw .nm{display:flex;align-items:center;gap:11px;white-space:nowrap;overflow:hidden}
+.lst .rw .dim{color:#6B7686;overflow:hidden}
+.lst .stat{height:42px;border-top:1px solid #E4E7EC;display:flex;align-items:center;padding:0 16px;
+  font-size:18px;color:#6B7686;background:#FAFBFC}
+.ico{width:27px;height:27px;flex:none;border-radius:5px;display:grid;place-items:center;font:700 10px/1 Pretendard;color:#fff}
+.ico.folder{background:linear-gradient(#FFD264,#EFB424);color:#7A5200;font-size:11px}
+.ico.exe{background:linear-gradient(#5AA9E6,#2F73B8)}
+.ico.doc{background:linear-gradient(#DDE3EC,#C3CBD8);color:#41505F;font-size:9px}
+.ico.gear{background:linear-gradient(#9CC3E8,#3C6E9F);font-size:15px}
+.ico.set{background:linear-gradient(#C9D3E0,#8E9DB1);font-size:9px;color:#37424F}
+.ico.term{background:#101418;color:#CDE7D4;font-size:9px}
+
+/* ---------------------------------------------------------------- dialogs */
+.dlg{background:#F0F2F5;border:1px solid #AEB6C2;border-radius:7px;overflow:hidden;flex:none;position:relative;
+  box-shadow:0 22px 44px rgba(16,24,40,.19),0 2px 6px rgba(16,24,40,.10)}
+.dlg .dtb{height:44px;display:flex;align-items:center;padding-left:14px;background:linear-gradient(#FCFDFE,#EDF0F4);
+  border-bottom:1px solid #D6DBE3;font:500 19.5px/1 Pretendard;color:#252D3A}
+.dlg .dtb .ctrls{margin-left:auto;display:flex;height:100%}
+.dlg .dtb .ctrls span{width:44px;display:grid;place-items:center;color:#4E5766;font-size:15px;font-style:normal}
+.dlg .db{background:#F0F2F5;padding:18px}
+.grp{border:1px solid #C4CAD5;border-radius:6px;padding:17px 13px 13px;position:relative;background:#F4F5F8}
+.grp>.gl{position:absolute;top:-11px;left:12px;background:#F0F2F5;padding:0 7px;font-size:17px;color:#3B4453}
+.lv{background:#fff;border:1px solid #A9B2BF;border-radius:2px;overflow:hidden}
+.lv .h{display:grid;grid-template-columns:250px 1fr;background:#EBEEF3;border-bottom:1px solid #C9CFDA;
+  font-size:17px;color:#414B5A;padding:7px 10px}
+.lv .r{display:grid;grid-template-columns:250px 1fr;font-size:18.5px;padding:7px 10px;color:#1B2431;
+  border-bottom:1px solid #EDEFF3;white-space:nowrap;overflow:hidden}
+.lv .r span:last-child{color:#4A5464}
+.lv .r.on{background:#CDE1F6;outline:2px solid #0F6CBD;outline-offset:-2px}
+.btn{font:400 17px/1 Pretendard;color:#1E2733;text-align:center;padding:9px 12px;border-radius:5px;
+  background:linear-gradient(#FDFDFE,#E7EBF1);border:1px solid #A8B1BE;white-space:nowrap}
+.btn.def{background:linear-gradient(#EAF4FE,#D3E7FA);border-color:#5C9BD6}
+.btn.big{font-size:19px;padding:12px 18px}
+.dfoot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.dfoot .btn{min-width:92px}
+.rowbtn{display:flex;flex-direction:column;gap:9px}
+
+/* ---------------------------------------------------------------- bits */
+.chip{display:inline-flex;align-items:center;gap:8px;height:44px;border-radius:22px;padding:0 18px;
+  font:700 20px/1 Pretendard;background:#fff;border:1px solid var(--line2);color:var(--ink2)}
+.chip.blue{background:var(--blue-soft);border-color:#BAD6F1;color:#0B5495}
+.chip.red{background:var(--red-soft);border-color:#F4C9C9;color:#A82424}
+.chip.green{background:var(--green-soft);border-color:#BEE4D2;color:#0A6B4A}
+.chip.amber{background:var(--amber-soft);border-color:#F0D3AF;color:#8A4409}
+
+.mk{position:absolute;border:4px solid #E5484D;border-radius:12px;box-shadow:0 0 0 5px rgba(229,72,77,.13);z-index:9;pointer-events:none}
+.mk b{position:absolute;top:-26px;left:-26px;width:48px;height:48px;border-radius:50%;background:#E5484D;color:#fff;
+  font:700 26px/48px Pretendard;text-align:center;box-shadow:0 4px 10px rgba(229,72,77,.35)}
+.mk.blue{border-color:#0F6CBD;box-shadow:0 0 0 5px rgba(15,108,189,.16)}
+.mk.blue b{background:#0F6CBD;box-shadow:0 4px 10px rgba(15,108,189,.38)}
+
+.strip{background:#fff;border:1px solid var(--line2);border-radius:14px;padding:16px 22px;flex:none;
+  box-shadow:0 8px 22px rgba(16,24,40,.06);display:flex;align-items:center;gap:14px;
+  font:500 21.5px/1.45 Pretendard;color:#28313F}
+.strip .k{font-family:var(--mono);background:#E8F1FB;color:#0B5495;padding:3px 8px;border-radius:5px;font-size:20px}
+.strip.dark{background:#101828;border-color:#101828;color:#E7EDF6}
+.strip.dark .k{background:rgba(255,255,255,.12);color:#CFE3FF}
+.strip.warn{background:#FFF7E8;border-color:#F2D6A2;color:#7A4405}
+
+.flow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line2);border-radius:14px;
+  padding:14px 18px;box-shadow:0 8px 22px rgba(16,24,40,.06);flex:none}
+.flow .st{display:flex;align-items:center;gap:10px;font:600 19.5px/1.25 Pretendard;color:#28313F}
+.flow .n{width:34px;height:34px;border-radius:50%;background:#E8F1FB;color:#0B5495;font:800 19px/34px Pretendard;
+  text-align:center;flex:none}
+.flow .ar{color:#B4BCC8;font-size:22px}
+.flow .st.err .n{background:#FDECEC;color:#A82424}
+
+/* ------------------------------------------------------------------ cover */
+.cover{background:#0B1420;color:#fff;padding-top:70px}
+.cover:before{background:
+  radial-gradient(900px 520px at 82% -6%, rgba(45,126,214,.30), transparent 66%),
+  radial-gradient(700px 460px at -8% 104%, rgba(35,90,150,.22), transparent 70%)}
+.cover .tag{color:#A9BBD2}
+.cover .tag i{background:#5AB0FF}
+.cover .pg{color:#6F8299}
+.cover h1{font:900 86px/1.12 Pretendard;color:#fff;margin-top:26px}
+.cover h1 .rd{color:#FF7A7A}
+.cover .sub{color:#B7C6D8;font-size:26px;line-height:1.6;margin-top:20px}
+.cover .sub b{color:#fff}
+.cover .foot{border-top-color:rgba(255,255,255,.14);color:#7F92A8;height:88px}
+.cover .foot .r{color:#C6D4E4}
+.cover .badges{display:flex;gap:12px;margin-top:18px;flex:none}
+.cover .badges .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#D8E4F2;height:46px;font-size:19px}
+</style>
+</head>
+<body>
+
+<!-- ============================================================ 01 COVER -->
+<section class="card cover">
+  <div class="top"><span class="tag"><i></i>WINDOWS 11 · POWERSHELL</span><span class="pg">01 / 08</span></div>
+
+  <h1>설치했는데<br><span class="rd">왜 안 되지?</span></h1>
+  <p class="sub">node를 쳤더니 빨간 글씨만 잔뜩.<br>원인은 거의 항상 <b>Path(경로) 등록</b>입니다.</p>
+
+  <div class="stage center" style="margin-top:14px">
+    <div class="term">
+      <div class="tbar">
+        <div class="tab"><span class="dot"></span>Windows PowerShell</div>
+        <div class="ctrls"><span>—</span><span>▢</span><span>✕</span></div>
+      </div>
+      <div class="body" style="font-size:20px"><span class="dim">Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.</span>
+
+<span class="p">PS C:\Users\user&gt;</span> <span class="cmd">node -v</span>
+<span class="err">node : 'node' 용어가 cmdlet, 함수, 스크립트 파일 또는
+실행할 수 있는 프로그램 이름으로 인식되지 않습니다.
+이름이 맞는지 확인하고 경로가 포함되어 있는지 검사한 후
+다시 시도하십시오.</span>
+<span class="dim">위치 줄:1 문자:1
++ node -v
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (node:String) [],
+   CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException</span>
+
+<span class="p">PS C:\Users\user&gt;</span> <span class="caret"> </span></div>
+    </div>
+  </div>
+
+  <div class="badges">
+    <span class="chip">초보자 OK</span>
+    <span class="chip">Windows 11 기준</span>
+    <span class="chip">관리자 권한 없이 가능</span>
+  </div>
+
+  <div class="foot"><span>Node.js 예시 · 5단계면 끝납니다</span><span class="r">옆으로 넘겨 주세요 →</span></div>
+</section>
+
+<!-- ============================================================ 02 WHY -->
+<section class="card">
+  <div class="top"><span class="tag step"><i>WHY</i></span><span class="pg">02 / 08</span></div>
+  <h1>파워쉘은 <span class="hl">명단</span>을 보고<br>프로그램을 찾습니다</h1>
+  <p class="sub">이 명단이 <b>Path</b>입니다. 폴더가 하드에 있어도 <b>명단에 없으면</b> 못 찾습니다.</p>
+
+  <div class="stage">
+    <div class="flow" style="padding:18px 20px">
+      <div class="st" style="font-size:20.5px"><span class="n">1</span>현재 폴더</div><span class="ar">→</span>
+      <div class="st" style="font-size:20.5px"><span class="n">2</span>Path 명단의 폴더들</div><span class="ar">→</span>
+      <div class="st err" style="font-size:20.5px"><span class="n">3</span>없으면 오류</div>
+      <p style="margin-left:auto;font:500 19px/1.3 Pretendard;color:#5D6878">이 순서로 찾습니다</p>
+    </div>
+
+    <div style="display:flex;gap:14px;align-items:flex-start;flex:none">
+      <div style="width:444px;flex:none">
+        <span class="chip green" style="height:46px;font-size:20px;margin-bottom:14px;gap:9px"><b style="width:26px;height:26px;border-radius:50%;background:#0A6B4A;color:#fff;font:700 15px/26px Pretendard;text-align:center;flex:none">1</b>폴더는 있다</span>
+        <div class="win">
+          <div class="tb light" style="height:46px"><span class="ico folder" style="margin-left:0"></span><span class="ttl" style="font-size:19.5px">nodejs</span>
+            <div class="ctrls"><span>—</span><span>▢</span><span>✕</span></div></div>
+          <div class="lst">
+            <div class="rw on" style="grid-template-columns:1fr;height:80px;font-size:23px"><div class="nm"><span class="ico exe">EXE</span><b>node.exe</b></div></div>
+            <div class="rw" style="grid-template-columns:1fr;height:72px;font-size:22.5px;color:#4A5464"><div class="nm"><span class="ico doc">CMD</span>npm</div></div>
+            <div class="rw" style="grid-template-columns:1fr;height:72px;font-size:22.5px;color:#4A5464"><div class="nm"><span class="ico doc">CMD</span>npm.cmd</div></div>
+            <div class="rw" style="grid-template-columns:1fr;height:72px;font-size:22.5px;color:#4A5464"><div class="nm"><span class="ico doc">CMD</span>npx.cmd</div></div>
+            <div class="rw" style="grid-template-columns:1fr;height:72px;font-size:22.5px;color:#4A5464"><div class="nm"><span class="ico doc">CMD</span>corepack.cmd</div></div>
+            <div class="rw" style="grid-template-columns:1fr;height:72px;font-size:22.5px;color:#4A5464"><div class="nm"><span class="ico folder"></span>node_modules</div></div>
+          </div>
+          <div class="stat" style="height:50px;font-size:19px">C:\Program Files\nodejs</div>
+        </div>
+        <p style="margin-top:14px;font:700 23px/1.35 Pretendard;color:#0A6B4A">파일은 분명히 여기 있습니다</p>
+      </div>
+
+      <div style="width:26px;flex:none;text-align:center;color:#AEB6C2;font-size:32px;padding-top:190px">→</div>
+
+      <div style="width:444px;flex:none">
+        <span class="chip red" style="height:46px;font-size:20px;margin-bottom:14px;gap:9px"><b style="width:26px;height:26px;border-radius:50%;background:#A82424;color:#fff;font:700 15px/26px Pretendard;text-align:center;flex:none">2</b>Path 명단엔 없다</span>
+        <div class="win">
+          <div class="tb light" style="height:46px"><span class="ttl" style="font-size:19.5px">Path</span>
+            <div class="ctrls"><span>—</span><span>▢</span><span>✕</span></div></div>
+          <div style="padding:18px 20px 6px;font-family:var(--mono);font-size:18px;line-height:2.3;color:#2A3444">
+            C:\Windows\system32<br>
+            C:\Windows<br>
+            C:\Windows\System32\Wbem<br>
+            C:\Program Files\Git\cmd<br>
+            %USERPROFILE%\AppData\Local\WindowsApps<br>
+            C:\Program Files\Microsoft VS Code\bin<br>
+            C:\Windows\System32\WindowsPowerShell\v1.0\
+          </div>
+          <div style="margin:14px 20px 22px;border:2px dashed #E5484D;border-radius:8px;background:#FDECEC;
+               padding:14px;font:700 16.5px/1.4 var(--mono);color:#A82424">C:\Program Files\nodejs\ ← 없음</div>
+        </div>
+        <p style="margin-top:14px;font:700 23px/1.35 Pretendard;color:#A82424">그래서 못 찾습니다</p>
+      </div>
+    </div>
+
+    <div class="strip dark" style="gap:16px;padding:19px 22px">
+      <span style="font:600 18px/1.3 var(--mono);color:#FF8A8A;flex:none">결과</span>
+      <p style="font:500 20px/1.45 var(--mono);color:#DCE6F5">'node' 용어가 cmdlet, 함수, 스크립트 파일 또는 실행할 수 있는 프로그램 이름으로 인식되지 않습니다.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>명단 = Path · 폴더가 있어도 명단에 없으면 오류</span><span class="r">02</span></div>
+</section>
+
+<!-- ============================================================ 03 STEP1 -->
+<section class="card">
+  <div class="top"><span class="tag step"><i>STEP 1</i></span><span class="pg">03 / 08</span></div>
+  <h1>등록할 <span class="hl">폴더 경로</span>부터<br>확인합니다</h1>
+  <p class="sub">명령 파일이 든 폴더의 주소를 그대로 복사합니다.</p>
+
+  <div class="stage">
+    <div style="position:relative;flex:none">
+      <div class="win">
+        <div class="tb light"><span class="ico folder" style="margin-left:0"></span><span class="ttl">nodejs</span>
+          <div class="ctrls"><span>—</span><span>▢</span><span>✕</span></div></div>
+        <div class="expbar">
+          <div class="nav"><span>←</span><span>→</span><span>↑</span></div>
+          <div class="crumb sel" id="c3a"><span>C:</span><span class="sep">›</span><span>Program Files</span><span class="sep">›</span><b>nodejs</b></div>
+          <div class="sbox"><span style="font-size:19px">⌕</span>nodejs 검색</div>
+        </div>
+        <div class="lst">
+          <div class="hd" style="height:44px"><span>이름</span><span>수정한 날짜</span><span>유형</span></div>
+          <div class="rw on" id="c3b" style="height:64px"><div class="nm"><span class="ico exe">EXE</span><b>node.exe</b></div><div class="dim">2025-11-12 오전 9:14</div><div class="dim">응용 프로그램</div></div>
+          <div class="rw" style="height:62px"><div class="nm"><span class="ico doc">CMD</span>npm</div><div class="dim">2025-11-12 오전 9:14</div><div class="dim">파일</div></div>
+          <div class="rw" style="height:62px"><div class="nm"><span class="ico doc">CMD</span>npm.cmd</div><div class="dim">2025-11-12 오전 9:14</div><div class="dim">명령 스크립트</div></div>
+          <div class="rw" style="height:62px"><div class="nm"><span class="ico doc">CMD</span>npx.cmd</div><div class="dim">2025-11-12 오전 9:14</div><div class="dim">명령 스크립트</div></div>
+          <div class="rw" style="height:62px"><div class="nm"><span class="ico doc">CMD</span>corepack.cmd</div><div class="dim">2025-11-12 오전 9:14</div><div class="dim">명령 스크립트</div></div>
+          <div class="rw" style="height:62px"><div class="nm"><span class="ico folder"></span>node_modules</div><div class="dim">2025-11-12 오전 9:14</div><div class="dim">파일 폴더</div></div>
+        </div>
+        <div class="stat" style="height:44px">6개 항목</div>
+      </div>
+      <div class="mk" data-target="c3a" data-n="1" data-pos="top"></div>
+      <div class="mk" data-target="c3b" data-n="2" data-pos="left"></div>
+    </div>
+
+    <div class="term" style="width:100%">
+      <div class="tbar"><div class="tab"><span class="dot"></span>Windows PowerShell</div>
+        <div class="ctrls"><span>—</span><span>▢</span><span>✕</span></div></div>
+      <div class="body" style="padding:18px 24px 20px;font-size:18.5px;line-height:1.62"><span class="p">PS C:\Users\user&gt;</span> <span class="cmd">Test-Path "C:\Program Files\nodejs\node.exe"</span>
+<span class="ok">True</span></div>
+    </div>
+
+    <div class="strip"><span style="font-size:26px">✅</span>
+      <p><b>① 주소창 클릭 → Ctrl+C</b> · <b>② node.exe가 보이면</b> 그 폴더가 정답입니다.</p></div>
+  </div>
+
+  <div class="foot"><span>node.exe가 보이는 폴더 = 등록할 경로</span><span class="r">03</span></div>
+</section>
+
+<!-- ============================================================ 04 STEP2 -->
+<section class="card">
+  <div class="top"><span class="tag step"><i>STEP 2</i></span><span class="pg">04 / 08</span></div>
+  <h1><span class="hl">'환경 변수'</span> 창을<br>먼저 열어야 합니다</h1>
+  <p class="sub">윈도우 검색 → <b>시스템 환경 변수 편집</b> → <b>[환경 변수(N)...]</b></p>
+
+  <div class="stage">
+    <div style="display:flex;gap:20px;align-items:flex-start;flex:none">
+      <!-- search -->
+      <div style="width:352px;flex:none;position:relative">
+        <div class="win" style="border-radius:10px">
+          <div style="padding:14px 14px 0">
+            <div style="height:54px;border:1px solid #B9C2CE;border-radius:27px;display:flex;align-items:center;
+                 gap:10px;padding:0 17px;background:#fff;box-shadow:0 2px 5px rgba(16,24,40,.06)">
+              <span style="color:#5D6878;font-size:22px">⌕</span>
+              <span style="font-size:21px;color:#1E2836">환경 변수</span>
+              <span style="width:2px;height:24px;background:#0F6CBD;display:block;margin-left:-2px"></span>
+            </div>
+          </div>
+          <div style="padding:16px 14px 18px">
+            <p style="font:700 17px/1 Pretendard;color:#6B7686;padding:0 4px 10px">최상의 일치</p>
+            <div id="c4a" style="display:flex;align-items:center;gap:13px;padding:13px 11px;border-radius:8px;background:#E8F1FB">
+              <span class="ico gear" style="width:40px;height:40px;font-size:18px">⚙</span>
+              <div><p style="font:600 20px/1.25 Pretendard;color:#0F1723">시스템 환경 변수 편집</p>
+                   <p style="font:400 17px/1.3 Pretendard;color:#6B7686">앱 · 제어판</p></div>
+            </div>
+            <p style="font:700 17px/1 Pretendard;color:#6B7686;padding:16px 4px 10px">검색 결과</p>
+            <div style="display:flex;align-items:center;gap:13px;padding:9px 11px">
+              <span class="ico set" style="width:34px;height:34px">설정</span>
+              <p style="font:400 19px/1.3 Pretendard;color:#3E4A5B">환경 변수 — 시스템</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:13px;padding:9px 11px">
+              <span class="ico set" style="width:34px;height:34px">설정</span>
+              <p style="font:400 19px/1.3 Pretendard;color:#3E4A5B">고급 시스템 설정</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:13px;padding:9px 11px">
+              <span class="ico set" style="width:34px;height:34px">설정</span>
+              <p style="font:400 19px/1.3 Pretendard;color:#3E4A5B">시스템 정보 보기</p>
+            </div>
+            <p style="font:700 17px/1 Pretendard;color:#6B7686;padding:16px 4px 10px">웹 검색</p>
+            <div style="display:flex;align-items:center;gap:13px;padding:9px 11px">
+              <span class="ico set" style="width:34px;height:34px;background:#DDE7F2;color:#3E5C7A">⌕</span>
+              <p style="font:400 19px/1.3 Pretendard;color:#3E4A5B">환경 변수 설정 방법</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:13px;padding:9px 11px">
+              <span class="ico set" style="width:34px;height:34px;background:#DDE7F2;color:#3E5C7A">⌕</span>
+              <p style="font:400 19px/1.3 Pretendard;color:#3E4A5B">Path 추가하는 법</p>
+            </div>
+          </div>
+        </div>
+        <div class="mk" data-target="c4a" data-n="1" data-pos="left"></div>
+        <p style="margin-top:16px;font:700 21px/1.35 Pretendard;color:#0B5495">검색창에 '환경 변수' 입력</p>
+      </div>
+
+      <div style="width:24px;flex:none;text-align:center;color:#AEB6C2;font-size:30px;padding-top:200px">→</div>
+
+      <!-- system properties -->
+      <div style="width:556px;flex:none;position:relative">
+        <div class="dlg">
+          <div class="dtb" style="height:46px">시스템 속성
+            <div class="ctrls"><span>—</span><span>▢</span><span>✕</span></div></div>
+          <div style="background:#F0F2F5;padding:12px 12px 0;display:flex;gap:4px;border-bottom:1px solid #C9CFDA">
+            <span style="font:400 18px/1 Pretendard;padding:10px 12px;color:#3E4A5B">컴퓨터 이름</span>
+            <span style="font:400 18px/1 Pretendard;padding:10px 12px;color:#3E4A5B">하드웨어</span>
+            <span style="font:600 18px/1 Pretendard;padding:10px 12px;color:#0F1723;background:#F0F2F5;
+                 border:1px solid #C9CFDA;border-bottom-color:#F0F2F5;border-radius:4px 4px 0 0;margin-bottom:-1px">고급</span>
+            <span style="font:400 18px/1 Pretendard;padding:10px 12px;color:#3E4A5B">시스템 보호</span>
+            <span style="font:400 18px/1 Pretendard;padding:10px 12px;color:#3E4A5B">원격</span>
+          </div>
+          <div style="background:#F0F2F5;padding:24px 16px 14px">
+            <div class="grp" style="padding:24px 16px 18px">
+              <span class="gl">성능</span>
+              <div style="display:flex;align-items:center;gap:12px">
+                <p style="font:400 20px/1.45 Pretendard;color:#2A3444;flex:1">시각 효과, 프로세서 일정,<br>메모리 사용 및 가상 메모리</p>
+                <span class="btn" style="font-size:17px;padding:10px 14px">설정(S)...</span>
+              </div>
+            </div>
+            <div class="grp" style="padding:24px 16px 18px;margin-top:26px">
+              <span class="gl">사용자 프로필</span>
+              <div style="display:flex;align-items:center;gap:12px">
+                <p style="font:400 20px/1.45 Pretendard;color:#2A3444;flex:1">바탕 화면 설정</p>
+                <span class="btn" style="font-size:17px;padding:10px 14px">설정(S)...</span>
+              </div>
+            </div>
+            <div class="grp" style="padding:24px 16px 18px;margin-top:26px">
+              <span class="gl">시작 및 복구</span>
+              <div style="display:flex;align-items:center;gap:12px">
+                <p style="font:400 20px/1.45 Pretendard;color:#2A3444;flex:1">시스템 시작, 시스템 오류 및<br>디버깅 정보</p>
+                <span class="btn" style="font-size:17px;padding:10px 14px">설정(S)...</span>
+              </div>
+            </div>
+            <div style="margin-top:26px;padding-left:2px">
+              <span class="btn def big" id="c4b" style="font-size:20px;padding:14px 22px">환경 변수(N)...</span>
+            </div>
+          </div>
+          <div class="dfoot" style="background:#F0F2F5;margin:0;padding:0 14px 16px">
+            <span class="btn big" style="min-width:96px">확인</span>
+            <span class="btn big" style="min-width:96px">취소</span>
+            <span class="btn big" style="min-width:96px">적용</span>
+          </div>
+        </div>
+        <div class="mk" data-target="c4b" data-n="2" data-pos="tr"></div>
+        <p style="margin-top:16px;font:700 21px/1.35 Pretendard;color:#0B5495">[환경 변수(N)...] 클릭</p>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="strip" style="gap:16px;padding:20px 22px;align-items:flex-start">
+        <span style="font-size:26px">🪟</span>
+        <div>
+          <p style="font:700 20px/1.3 Pretendard;color:#0F1723">검색이 안 뜨면 '설정' 앱으로</p>
+          <p style="font:400 19.5px/1.45 Pretendard;color:#5D6878;margin-top:5px">설정 → 시스템 → 정보 → <b style="color:#28313F">고급 시스템 설정</b> → 고급 탭 → 환경 변수</p>
+        </div>
+      </div>
+      <div class="strip" style="gap:16px;padding:20px 22px;align-items:flex-start">
+        <span style="font-size:26px">🔓</span>
+        <div>
+          <p style="font:700 20px/1.3 Pretendard;color:#0F1723">관리자 계정이라면 시스템 변수도</p>
+          <p style="font:400 19.5px/1.45 Pretendard;color:#5D6878;margin-top:5px">아래쪽 시스템 변수의 Path에 넣으면 이 PC의 모든 사용자에게 적용됩니다</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>검색 → 시스템 속성 → 환경 변수</span><span class="r">04</span></div>
+</section>
+
+<!-- ============================================================ 05 STEP3 -->
+<section class="card">
+  <div class="top"><span class="tag step"><i>STEP 3</i></span><span class="pg">05 / 08</span></div>
+  <h1>목록에서 <span class="hl">Path</span>를 골라<br>[편집]을 누릅니다</h1>
+  <p class="sub"><b>사용자 변수</b> = 내 계정만 · <b>시스템 변수</b> = PC 전체. 혼자 쓰면 사용자 변수로 충분.</p>
+
+  <div class="stage">
+    <div class="dlg" style="position:relative">
+      <div class="dtb">환경 변수<div class="ctrls"><span>—</span><span>▢</span><span>✕</span></div></div>
+      <div class="db">
+        <div class="grp" style="padding:19px 15px 15px">
+          <span class="gl">user 사용자 변수(U)</span>
+          <div style="display:flex;gap:14px">
+            <div class="lv" style="flex:1">
+              <div class="h"><span>변수</span><span>값</span></div>
+              <div class="r"><span>OneDrive</span><span>C:\Users\user\OneDrive</span></div>
+              <div class="r on" id="c5a"><span style="display:flex;align-items:center;gap:9px"><b style="display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#E5484D;color:#fff;font:700 15px/1 Pretendard;flex:none">1</b><b>Path</b></span><span>C:\Users\user\AppData\Local\Microsoft\WindowsApps</span></div>
+              <div class="r"><span>TEMP</span><span>%USERPROFILE%\AppData\Local\Temp</span></div>
+              <div class="r"><span>TMP</span><span>%USERPROFILE%\AppData\Local\Temp</span></div>
+              <div class="r"><span>OneDriveConsumer</span><span>C:\Users\user\OneDrive</span></div>
+              <div class="r"><span>VSCODE_GIT_ASKPASS</span><span>C:\Users\user\AppData\Local\…</span></div>
+            </div>
+            <div class="rowbtn" style="width:160px;flex:none">
+              <span class="btn">새로 만들기(N)...</span>
+              <span class="btn def" id="c5b">편집(E)...</span>
+              <span class="btn">삭제(D)...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grp" style="padding:19px 15px 15px;margin-top:22px">
+          <span class="gl">시스템 변수(S)</span>
+          <div style="display:flex;gap:14px">
+            <div class="lv" style="flex:1">
+              <div class="h"><span>변수</span><span>값</span></div>
+              <div class="r"><span>OS</span><span>Windows_NT</span></div>
+              <div class="r"><span>Path</span><span>C:\Windows\system32;C:\Windows;…</span></div>
+              <div class="r"><span>PATHEXT</span><span>.COM;.EXE;.BAT;.CMD;…</span></div>
+              <div class="r"><span>TEMP</span><span>%SystemRoot%\TEMP</span></div>
+              <div class="r"><span>windir</span><span>C:\Windows</span></div>
+              <div class="r"><span>ComSpec</span><span>C:\Windows\system32\cmd.exe</span></div>
+            </div>
+            <div class="rowbtn" style="width:160px;flex:none">
+              <span class="btn">새로 만들기(N)...</span>
+              <span class="btn">편집(E)...</span>
+              <span class="btn">삭제(D)...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dfoot"><span class="btn def" style="min-width:96px">확인</span>
+          <span class="btn" style="min-width:96px">취소</span></div>
+      </div>
+      <div class="mk" data-target="c5a" data-n="1" data-pos="none"></div>
+      <div class="mk" data-target="c5b" data-n="2" data-pos="tr"></div>
+    </div>
+
+    <div class="strip"><span style="font-size:26px">👀</span>
+      <p>목록에 <b>Path</b>가 두 개 보여도 정상. 위(사용자) 것을 고르세요.</p></div>
+  </div>
+
+  <div class="foot"><span>사용자 변수 Path → 편집(E)...</span><span class="r">05</span></div>
+</section>
+
+<!-- ============================================================ 06 STEP4 -->
+<section class="card">
+  <div class="top"><span class="tag step"><i>STEP 4</i></span><span class="pg">06 / 08</span></div>
+  <h1><span class="hl">[새로 만들기]</span>로<br>한 줄 추가합니다</h1>
+  <p class="sub">복사해 둔 폴더 경로를 붙여넣고, 확인을 세 번 누르면 창이 모두 닫힙니다.</p>
+
+  <div class="stage">
+    <div class="dlg" style="position:relative">
+      <div class="dtb">환경 변수 편집<div class="ctrls"><span>—</span><span>▢</span><span>✕</span></div></div>
+      <div class="db">
+        <div style="display:flex;gap:16px">
+          <div class="lv" style="flex:1;height:420px">
+            <div class="r" style="grid-template-columns:1fr;padding:11px 14px;font-size:20px"><span>C:\Users\user\AppData\Local\Microsoft\WindowsApps</span></div>
+            <div class="r" style="grid-template-columns:1fr;padding:11px 14px;font-size:20px"><span>C:\Program Files\Git\cmd</span></div>
+            <div class="r on" id="c6b" style="grid-template-columns:1fr;padding:11px 14px;font-size:20px;background:#D8F1E4;outline-color:#0E8A5F">
+              <span style="color:#0A5C40;font-weight:700"><b style="display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#E5484D;color:#fff;font:700 15px/1 Pretendard;margin-right:9px;vertical-align:middle">2</b>C:\Program Files\nodejs\<span style="background:#0A5C40;color:#D8F1E4;padding:0 1px"> </span></span></div>
+            <div class="r" style="grid-template-columns:1fr;padding:11px 14px;font-size:20px;color:#B4BCC8">
+              <span>C:\Users\user\AppData\Local\Programs\…</span></div>
+            <div class="r" style="grid-template-columns:1fr;padding:11px 14px;font-size:20px;color:#B4BCC8">
+              <span>C:\Program Files\Microsoft VS Code\bin</span></div>
+          </div>
+          <div class="rowbtn" style="width:172px;flex:none">
+            <span class="btn big" id="c6a">새로 만들기(N)</span>
+            <span class="btn big" style="font-size:18px">편집(E)</span>
+            <span class="btn big" style="font-size:18px">삭제(D)</span>
+            <span class="btn big" style="font-size:18px">위로(U)</span>
+            <span class="btn big" style="font-size:18px">아래로(O)</span>
+            <span class="btn big" style="font-size:18px">텍스트 편집(T)...</span>
+          </div>
+        </div>
+        <div class="dfoot"><span class="btn def big" id="c6c" style="min-width:118px">확인</span>
+          <span class="btn big" style="min-width:118px">취소</span></div>
+      </div>
+      <div class="mk" data-target="c6a" data-n="1" data-pos="left"></div>
+      <div class="mk" data-target="c6b" data-n="2" data-pos="none"></div>
+      <div class="mk" data-target="c6c" data-n="3" data-pos="top"></div>
+    </div>
+
+    <div style="background:#fff;border:1px solid var(--line2);border-radius:14px;padding:16px 20px;flex:none;
+         box-shadow:0 8px 22px rgba(16,24,40,.06)">
+      <p style="font:700 17px/1 Pretendard;color:#6B7686;margin-bottom:10px">새로 만들기 → 붙여넣은 모습</p>
+      <p style="font:700 21px/1 var(--mono);color:#0A5C40;background:#EAF7F0;border:1px solid #BEE4D2;
+         border-radius:6px;padding:12px 14px">C:\Program Files\nodejs\<span style="background:#0A5C40;color:#EAF7F0;padding:0 1px"> </span></p>
+    </div>
+
+    <div style="display:flex;gap:16px">
+      <div class="strip" style="flex:1;gap:14px;padding:15px 18px">
+        <span class="chip blue" style="height:38px;font-size:17px;flex:none">Ctrl + V</span>
+        <p style="font-size:20px">방금 복사한 경로 붙여넣기</p>
+      </div>
+      <div class="strip" style="flex:1;gap:14px;padding:15px 18px">
+        <span class="chip amber" style="height:38px;font-size:17px;flex:none">확인 ×3</span>
+        <p style="font-size:20px">편집 → 환경 변수 → 시스템 속성</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>폴더 경로만! node.exe 파일명은 넣지 않습니다</span><span class="r">06</span></div>
+</section>
+
+<!-- ============================================================ 07 STEP5 -->
+<section class="card">
+  <div class="top"><span class="tag step"><i>STEP 5</i></span><span class="pg">07 / 08</span></div>
+  <h1>창을 닫고<br><span class="hl">새로 열어야</span><br>적용됩니다</h1>
+  <p class="sub">이미 켜 둔 파워쉘은 <b>옛 명단</b>을 들고 있습니다.</p>
+
+  <div class="stage">
+    <div class="strip warn" style="border-width:2px;font-size:21.5px;padding:18px 20px">
+      <span style="font-size:27px">⚠️</span>
+      <p><b>기존 PowerShell 창은 ✕로 닫고</b> 시작 메뉴에서 새로 여세요</p>
+    </div>
+
+    <div class="term" style="width:100%">
+      <div class="tbar"><div class="tab"><span class="dot"></span>Windows PowerShell</div>
+        <div class="ctrls"><span>—</span><span>▢</span><span>✕</span></div></div>
+      <div class="body" style="font-size:21px;line-height:1.75;padding:26px 28px 28px"><span class="p">PS C:\Users\user&gt;</span> <span class="cmd">node -v</span>
+<span class="ok">v22.11.0</span>
+<span class="p">PS C:\Users\user&gt;</span> <span class="cmd">npm -v</span>
+<span class="ok">10.9.0</span>
+<span class="p">PS C:\Users\user&gt;</span> <span class="cmd">where.exe node</span>
+C:\Program Files\nodejs\node.exe
+<span class="p">PS C:\Users\user&gt;</span> <span class="caret"> </span></div>
+    </div>
+
+    <div style="display:flex;gap:16px">
+      <div class="strip" style="flex:1;gap:14px;padding:20px 18px">
+        <span style="width:42px;height:42px;border-radius:50%;background:#FDECEC;color:#A82424;font:800 23px/42px Pretendard;text-align:center;flex:none">1</span>
+        <p style="font-size:20.5px">지금 창은 <b>✕</b>로 닫기</p>
+      </div>
+      <div class="strip" style="flex:1;gap:14px;padding:20px 18px">
+        <span style="width:42px;height:42px;border-radius:50%;background:#E8F1FB;color:#0B5495;font:800 23px/42px Pretendard;text-align:center;flex:none">2</span>
+        <p style="font-size:20.5px">시작 메뉴에서 <b>PowerShell</b> 새로 열기</p>
+      </div>
+    </div>
+
+    <div class="strip"><span style="font-size:26px">🎉</span>
+      <p>버전 숫자가 나오면 성공. 이제 <b>npm install</b>도 됩니다.</p></div>
+  </div>
+
+  <div class="foot"><span>새 창에서 node -v · npm -v · where.exe node</span><span class="r">07</span></div>
+</section>
+
+<!-- ============================================================ 08 TIP -->
+<section class="card">
+  <div class="top"><span class="tag step"><i>TIP</i></span><span class="pg">08 / 08</span></div>
+  <h1>자주 하는<br>실수 4가지</h1>
+  <p class="sub">명령 한 줄이면 지금 등록된 Path를 눈으로 확인할 수 있습니다.</p>
+
+  <div class="stage">
+    <div class="term" style="width:100%">
+      <div class="tbar"><div class="tab"><span class="dot"></span>Windows PowerShell</div>
+        <div class="ctrls"><span>—</span><span>▢</span><span>✕</span></div></div>
+      <div class="body" style="font-size:21px;line-height:1.72;padding:26px 26px 28px"><span class="p">PS C:\Users\user&gt;</span> <span class="cmd">$env:Path -split ';'</span>
+C:\Windows\system32
+C:\Windows
+<span class="ok">C:\Program Files\nodejs\</span>
+C:\Program Files\Git\cmd
+C:\Users\user\AppData\Local\Microsoft\WindowsApps
+
+<span class="p">PS C:\Users\user&gt;</span> <span class="caret"> </span></div>
+    </div>
+
+    <div class="strip dark" style="gap:16px;padding:18px 20px;align-items:flex-start">
+      <span class="chip blue" style="height:36px;font-size:16px;flex:none;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#CFE3FF">임시</span>
+      <div>
+        <p style="font:500 19.5px/1.4 var(--mono);color:#DCE6F5">$env:Path += ";C:\Program Files\nodejs\"</p>
+        <p style="font:400 17px/1.4 Pretendard;color:#9FB2CB;margin-top:6px">이 창에서만 잠깐 쓸 때. 영구 적용은 위 5단계로.</p>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="strip" style="gap:16px;padding:17px 20px">
+        <span style="width:42px;height:42px;border-radius:50%;background:#FDECEC;color:#A82424;font:800 23px/42px Pretendard;text-align:center;flex:none">1</span>
+        <p style="font-size:21px"><b>파일명은 빼고 폴더까지만</b> — <span style="font-family:var(--mono);font-size:18px;color:#A82424">…\nodejs\node.exe</span> ✕</p>
+      </div>
+      <div class="strip" style="gap:16px;padding:17px 20px">
+        <span style="width:42px;height:42px;border-radius:50%;background:#FDECEC;color:#A82424;font:800 23px/42px Pretendard;text-align:center;flex:none">2</span>
+        <p style="font-size:21px"><b>창을 껐다 켜기</b> — 안 하면 계속 같은 오류</p>
+      </div>
+      <div class="strip" style="gap:16px;padding:17px 20px">
+        <span style="width:42px;height:42px;border-radius:50%;background:#FDECEC;color:#A82424;font:800 23px/42px Pretendard;text-align:center;flex:none">3</span>
+        <p style="font-size:21px"><b>사용자 / 시스템</b> 구분 — 둘 다 넣으면 중복</p>
+      </div>
+      <div class="strip" style="gap:16px;padding:17px 20px">
+        <span style="width:42px;height:42px;border-radius:50%;background:#E8F1FB;color:#0B5495;font:800 23px/42px Pretendard;text-align:center;flex:none">4</span>
+        <p style="font-size:21px">경로가 다르면 <b style="font-family:var(--mono);font-size:19px">where.exe node</b> 로 확인</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>되돌리려면? 추가한 줄을 골라 [삭제(D)]</span><span class="r">08</span></div>
+</section>
+
+<script>
+function placeMarks(){
+  document.querySelectorAll('.mk[data-target]').forEach(function(mk){
+    var t=document.getElementById(mk.dataset.target);
+    if(!t){return;}
+    var card=mk.closest('.card');
+    if(mk.parentElement!==card){card.appendChild(mk);}
+    var tr=t.getBoundingClientRect(), cr=card.getBoundingClientRect();
+    var pad=9;
+    mk.style.left=(tr.left-cr.left-pad)+'px';
+    mk.style.top=(tr.top-cr.top-pad)+'px';
+    mk.style.width=(tr.width+pad*2)+'px';
+    mk.style.height=(tr.height+pad*2)+'px';
+    mk.style.right='auto';mk.style.bottom='auto';
+    var pos=mk.dataset.pos||'tl';
+    if(pos==='none'){return;}
+    var b=mk.querySelector('b');
+    if(!b){b=document.createElement('b');mk.appendChild(b);}
+    b.textContent=mk.dataset.n||'';
+    b.style.left='-26px';b.style.top='-26px';b.style.right='auto';b.style.bottom='auto';
+    if(pos==='tr'){b.style.left='auto';b.style.right='-26px';}
+    if(pos==='bl'){b.style.top='auto';b.style.bottom='-26px';}
+    if(pos==='left'){b.style.left='-32px';b.style.top='calc(50% - 24px)';}
+    if(pos==='top'){b.style.left='calc(50% - 24px)';b.style.top='-32px';}
+  });
+}
+placeMarks();
+window.addEventListener('load',placeMarks);
+document.fonts && document.fonts.ready.then(placeMarks);
+</script>
+</body>
+</html>
