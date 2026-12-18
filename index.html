@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBC AI 교육 — 수업 교안·실습자료</title>
+<meta name="description" content="MBC AI 교육 수업에서 사용하는 실습 교안, 카드뉴스, 인포그래픽 모음">
+<style>
+  :root { --navy:#0f1b3d; --ink:#1c2434; --muted:#5b6478; --bg:#f4f6fa; --card:#ffffff; --line:#e3e8f0; --accent:#2f5bd3; --accent-soft:#e8efff; --gold:#b8860b; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+  a { color:inherit; }
+  header.hero { background:linear-gradient(135deg,#0f1b3d 0%,#1e3a8a 60%,#2f5bd3 100%); color:#fff; padding:44px 20px 36px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+  .hero .eyebrow { font-size:13px; letter-spacing:.14em; text-transform:uppercase; opacity:.8; }
+  .hero h1 { margin:6px 0 8px; font-size:clamp(26px,4vw,40px); line-height:1.2; letter-spacing:-.01em; }
+  .hero p.lead { margin:0 0 18px; font-size:16px; opacity:.92; }
+  .stats { display:flex; flex-wrap:wrap; gap:10px; }
+  .stat { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:999px; padding:6px 14px; font-size:13px; }
+  .toolbar { position:sticky; top:0; z-index:10; background:rgba(244,246,250,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:12px 0; }
+  .toolbar .wrap { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  #q { flex:1 1 280px; padding:10px 14px; border:1px solid var(--line); border-radius:10px; font-size:15px; background:#fff; }
+  #q:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  nav.toc { display:flex; gap:8px; flex-wrap:wrap; font-size:13px; }
+  nav.toc a { text-decoration:none; padding:6px 11px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--muted); }
+  nav.toc a:hover { border-color:var(--accent); color:var(--accent); }
+  main { padding:26px 0 60px; }
+  section { margin:0 0 40px; }
+  section h2 { font-size:21px; margin:0 0 4px; letter-spacing:-.01em; }
+  section .sub { margin:0 0 16px; color:var(--muted); font-size:14px; }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; display:flex; flex-direction:column; gap:6px; box-shadow:0 1px 2px rgba(15,27,61,.04); }
+  .card.latest { border-color:#c9d8ff; background:linear-gradient(180deg,#fbfdff 0%,#fff 70%); box-shadow:0 6px 18px rgba(47,91,211,.08); }
+  .card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:var(--muted); }
+  .badge { background:var(--accent); color:#fff; border-radius:999px; padding:2px 9px; font-size:11px; font-weight:700; letter-spacing:.04em; }
+  .count { background:var(--accent-soft); color:var(--accent); border-radius:999px; padding:2px 9px; font-weight:700; }
+  .card h3 { margin:2px 0 0; font-size:17px; line-height:1.35; letter-spacing:-.01em; }
+  .card p { margin:0; color:var(--muted); font-size:13.5px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .btn { display:inline-flex; align-items:center; gap:4px; text-decoration:none; font-size:13.5px; font-weight:600; border-radius:9px; padding:7px 12px; border:1px solid var(--line); background:#fff; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn.primary:hover { background:#234ac0; }
+  .btn.ghost { color:var(--accent); border-color:#c9d8ff; background:#f7f9ff; }
+  .btn.ghost:hover { background:var(--accent-soft); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chip { text-decoration:none; display:inline-flex; align-items:center; justify-content:center; min-width:38px; padding:5px 10px; border-radius:8px; background:var(--accent-soft); color:var(--accent); font-weight:700; font-size:13px; border:1px solid #d5e0ff; }
+  .chip:hover { background:var(--accent); color:#fff; }
+  ul.filelist { list-style:none; margin:0; padding:0; display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); }
+  ul.filelist li { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 13px; display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:14px; }
+  ul.filelist a { font-weight:600; text-decoration:none; }
+  ul.filelist a:hover { color:var(--accent); text-decoration:underline; }
+  ul.filelist .meta { color:var(--muted); font-size:12px; white-space:nowrap; }
+  .empty { display:none; padding:26px; text-align:center; color:var(--muted); background:#fff; border:1px dashed var(--line); border-radius:12px; }
+  footer { border-top:1px solid var(--line); padding:22px 0 40px; color:var(--muted); font-size:13px; }
+  footer a { color:var(--accent); }
+  [hidden] { display:none !important; }
+  @media (max-width:560px) { .hero { padding:32px 16px 26px; } .grid { grid-template-columns:1fr; } ul.filelist { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">MBC AI EDUCATION · 2026</div>
+    <h1>수업 교안 · 실습자료 모음</h1>
+    <p class="lead">실습 교안(HTML·MD)과 카드뉴스, 인포그래픽을 한 곳에서 눌러 바로 열어 보세요.</p>
+    <div class="stats">
+      <span class="stat">교안 HTML 15개</span>
+      <span class="stat">요약 MD 13개</span>
+      <span class="stat">이미지 81장</span>
+      <span class="stat">전체 109개 파일 · 175.4 MB</span>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <input id="q" type="search" placeholder="교안·이미지 검색 (예: 카카오, 릴스, 리눅스, 라이선스)" aria-label="검색">
+    <nav class="toc" aria-label="바로가기">
+      <a href="#latest">최신 교안</a>
+      <a href="#guides">실습 교안</a>
+      <a href="#cards">카드뉴스</a>
+      <a href="#info">인포그래픽·포스터</a>
+      <a href="#other">예제·시트</a>
+      <a href="#refs">참고 링크</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="latest">
+    <h2>🆕 최신 교안 <span class="count">2026-12-18</span></h2>
+    <p class="sub">오늘 올라온 새 교안과 인포그래픽입니다.</p>
+    <div class="grid">
+<article class="card latest" data-s="k-스킬 실습 교안 — 카카오 디벨로퍼스 개편 반영 k-스킬 설치부터 카카오 디벨로퍼스 플랫폼 키·javascript sdk 도메인 등록, 부동산 경매 × 카카오맵 ai 경매지도 실습까지. 2025.12 개편·2026.07 무료 쿼터 반영. k_skill_practical_guide_20261218.html k_skill_practical_guide_20261218.md  latest 최신">
+  <div class="card-top"><span class="badge latest-badge">최신</span><span class="date">2026-12-18</span></div>
+  <h3>K-스킬 실습 교안 — 카카오 디벨로퍼스 개편 반영</h3>
+  <p>K-스킬 설치부터 카카오 디벨로퍼스 플랫폼 키·JavaScript SDK 도메인 등록, 부동산 경매 × 카카오맵 AI 경매지도 실습까지. 2025.12 개편·2026.07 무료 쿼터 반영.</p>
+  <div class="actions"><a class="btn primary" href="guides/k_skill_practical_guide_20261218.html" target="_blank" rel="noopener">교안 열기 (HTML)</a><a class="btn ghost" href="guides/k_skill_practical_guide_20261218.md" target="_blank" rel="noopener">요약 (MD)</a></div>
+</article>
+<article class="card latest" data-s="ai 콘텐츠 제작 — 티어별 가이드 이미지·영상·카드뉴스·릴스 제작 도구를 티어(무료~유료)로 나눠 정리한 실습 가이드. ai_content_creation_tiered_guide_20261218.html ai_content_creation_tiered_guide_20261218.md  latest 최신">
+  <div class="card-top"><span class="badge latest-badge">최신</span><span class="date">2026-12-18</span></div>
+  <h3>AI 콘텐츠 제작 — 티어별 가이드</h3>
+  <p>이미지·영상·카드뉴스·릴스 제작 도구를 티어(무료~유료)로 나눠 정리한 실습 가이드.</p>
+  <div class="actions"><a class="btn primary" href="guides/ai_content_creation_tiered_guide_20261218.html" target="_blank" rel="noopener">교안 열기 (HTML)</a><a class="btn ghost" href="guides/ai_content_creation_tiered_guide_20261218.md" target="_blank" rel="noopener">요약 (MD)</a></div>
+</article>
+<article class="card latest" data-s="ai 레퍼런스 리메이크 수업 가이드 (인포그래픽) 레퍼런스 영상을 같은 흐름으로 다시 만드는 수업 안내 한 장.   ai_reference_remake_class_guide_20261218.png latest 최신">
+  <div class="card-top"><span class="badge latest-badge">최신</span><span class="date">2026-12-18</span></div>
+  <h3>AI 레퍼런스 리메이크 수업 가이드 (인포그래픽)</h3>
+  <p>레퍼런스 영상을 같은 흐름으로 다시 만드는 수업 안내 한 장.</p>
+  <div class="actions"><a class="btn primary" href="guides/ai_reference_remake_class_guide_20261218.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+    </div>
+  </section>
+
+  <section id="guides">
+    <h2>📘 실습 교안 (HTML)</h2>
+    <p class="sub">수업에서 사용한 단일 HTML 실습 교안입니다. 마크다운 요약이 있는 교안은 함께 열 수 있습니다.</p>
+    <div class="grid">
+<article class="card" data-s="k-스킬 설치·실습 가이드 (windows · vs code · claude code) k-스킬 135개·21개 카테고리 중 핵심 스킬을 골라 설치하고 실습하는 4단계 교안. k_skill_claude_code_guide.html k_skill_claude_code_guide.md 2026-12-15">
+  <div class="card-top"><span class="date">2026-12-15</span></div>
+  <h3>K-스킬 설치·실습 가이드 (Windows · VS Code · Claude Code)</h3>
+  <p>K-스킬 135개·21개 카테고리 중 핵심 스킬을 골라 설치하고 실습하는 4단계 교안.</p>
+  <div class="actions"><a class="btn primary" href="guides/k_skill_claude_code_guide.html" target="_blank" rel="noopener">교안 열기 (HTML)</a><a class="btn ghost" href="guides/k_skill_claude_code_guide.md" target="_blank" rel="noopener">요약 (MD)</a></div>
+</article>
+<article class="card" data-s="자이언트 에디토리얼 릴스 — 학생용 실습 교안 거대 스케일 에디토리얼 릴스 제작 실습(gemini 앱 · google flow · capcut · 무료 스킬 3종). giant_editorial_reel_student_guide.html giant_editorial_reel_student_guide.md 2026-12-14">
+  <div class="card-top"><span class="date">2026-12-14</span></div>
+  <h3>자이언트 에디토리얼 릴스 — 학생용 실습 교안</h3>
+  <p>거대 스케일 에디토리얼 릴스 제작 실습(Gemini 앱 · Google Flow · CapCut · 무료 스킬 3종).</p>
+  <div class="actions"><a class="btn primary" href="guides/giant_editorial_reel_student_guide.html" target="_blank" rel="noopener">교안 열기 (HTML)</a><a class="btn ghost" href="guides/giant_editorial_reel_student_guide.md" target="_blank" rel="noopener">요약 (MD)</a></div>
+</article>
+<article class="card" data-s="화려한 스킬 8종 — 효과 예제 실습교안 lemo-opuscar·hyperframes·impeccable·remotion 등 8종의 화려한 효과를 예제와 프롬프트로 실습. 화려한_스킬_8종_효과예제_실습교안_20261212.html 화려한_스킬_8종_효과예제_실습교안_20261212.md 2026-12-12">
+  <div class="card-top"><span class="date">2026-12-12</span></div>
+  <h3>화려한 스킬 8종 — 효과 예제 실습교안</h3>
+  <p>Lemo-Opuscar·HyperFrames·Impeccable·Remotion 등 8종의 화려한 효과를 예제와 프롬프트로 실습.</p>
+  <div class="actions"><a class="btn primary" href="guides/%ED%99%94%EB%A0%A4%ED%95%9C_%EC%8A%A4%ED%82%AC_8%EC%A2%85_%ED%9A%A8%EA%B3%BC%EC%98%88%EC%A0%9C_%EC%8B%A4%EC%8A%B5%EA%B5%90%EC%95%88_20261212.html" target="_blank" rel="noopener">교안 열기 (HTML)</a><a class="btn ghost" href="guides/%ED%99%94%EB%A0%A4%ED%95%9C_%EC%8A%A4%ED%82%AC_8%EC%A2%85_%ED%9A%A8%EA%B3%BC%EC%98%88%EC%A0%9C_%EC%8B%A4%EC%8A%B5%EA%B5%90%EC%95%88_20261212.md" target="_blank" rel="noopener">요약 (MD)</a></div>
+</article>
+<article class="card" data-s="claude code 무료 스킬 · 캡컷 광고 따라하기 수업교안 무료 스킬로 레퍼런스 광고 영상을 따라 만드는 수업 실습 교안. claudecode_무료스킬_캡컷_광고따라하기_수업교안_20261212.html claudecode_무료스킬_캡컷_광고따라하기_수업교안_20261212.md 2026-12-12">
+  <div class="card-top"><span class="date">2026-12-12</span></div>
+  <h3>Claude Code 무료 스킬 · 캡컷 광고 따라하기 수업교안</h3>
+  <p>무료 스킬로 레퍼런스 광고 영상을 따라 만드는 수업 실습 교안.</p>
+  <div class="actions"><a class="btn primary" href="guides/ClaudeCode_%EB%AC%B4%EB%A3%8C%EC%8A%A4%ED%82%AC_%EC%BA%A1%EC%BB%B7_%EA%B4%91%EA%B3%A0%EB%94%B0%EB%9D%BC%ED%95%98%EA%B8%B0_%EC%88%98%EC%97%85%EA%B5%90%EC%95%88_20261212.html" target="_blank" rel="noopener">교안 열기 (HTML)</a><a class="btn ghost" href="guides/ClaudeCode_%EB%AC%B4%EB%A3%8C%EC%8A%A4%ED%82%AC_%EC%BA%A1%EC%BB%B7_%EA%B4%91%EA%B3%A0%EB%94%B0%EB%9D%BC%ED%95%98%EA%B8%B0_%EC%88%98%EC%97%85%EA%B5%90%EC%95%88_20261212.md" target="_blank" rel="noopener">요약 (MD)</a></div>
+</article>
+<article class="card" data-s="claude code 2가지 업그레이드 — 초간단 교안 you should know 모드와 오토 핸드오프를 짧게 정리한 초간단 교안. claude_code_2가지_업그레이드_초간단교안.html claude_code_2가지_업그레이드_초간단교안.md 2026-12-11">
+  <div class="card-top"><span class="date">2026-12-11</span></div>
+  <h3>Claude Code 2가지 업그레이드 — 초간단 교안</h3>
+  <p>You should know 모드와 오토 핸드오프를 짧게 정리한 초간단 교안.</p>
+  <div class="actions"><a class="btn primary" href="guides/Claude_Code_2%EA%B0%80%EC%A7%80_%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C_%EC%B4%88%EA%B0%84%EB%8B%A8%EA%B5%90%EC%95%88.html" target="_blank" rel="noopener">교안 열기 (HTML)</a><a class="btn ghost" href="guides/Claude_Code_2%EA%B0%80%EC%A7%80_%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C_%EC%B4%88%EA%B0%84%EB%8B%A8%EA%B5%90%EC%95%88.md" target="_blank" rel="noopener">요약 (MD)</a></div>
+</article>
+<article class="card" data-s="claude code long task upgrade — 실습교안 긴 작업을 이어서 처리하는 claude code 업그레이드 상세 실습교안. claude_code_long_task_upgrade_실습교안.html claude_code_long_task_upgrade_실습교안.md 2026-12-11">
+  <div class="card-top"><span class="date">2026-12-11</span></div>
+  <h3>Claude Code Long Task Upgrade — 실습교안</h3>
+  <p>긴 작업을 이어서 처리하는 Claude Code 업그레이드 상세 실습교안.</p>
+  <div class="actions"><a class="btn primary" href="guides/Claude_Code_Long_Task_Upgrade_%EC%8B%A4%EC%8A%B5%EA%B5%90%EC%95%88.html" target="_blank" rel="noopener">교안 열기 (HTML)</a><a class="btn ghost" href="guides/Claude_Code_Long_Task_Upgrade_%EC%8B%A4%EC%8A%B5%EA%B5%90%EC%95%88.md" target="_blank" rel="noopener">요약 (MD)</a></div>
+</article>
+<article class="card" data-s="github ai 오픈소스 top 5 — 실습교안 2026-12-11 github 기준 별 많은 ai 오픈소스 top 5의 특징·라이선스·실습 정리. github_ai_top5_실습교안.html github_ai_top5_실습교안.md 2026-12-11">
+  <div class="card-top"><span class="date">2026-12-11</span></div>
+  <h3>GitHub AI 오픈소스 Top 5 — 실습교안</h3>
+  <p>2026-12-11 GitHub 기준 별 많은 AI 오픈소스 Top 5의 특징·라이선스·실습 정리.</p>
+  <div class="actions"><a class="btn primary" href="guides/Github_AI_Top5_%EC%8B%A4%EC%8A%B5%EA%B5%90%EC%95%88.html" target="_blank" rel="noopener">교안 열기 (HTML)</a><a class="btn ghost" href="guides/Github_AI_Top5_%EC%8B%A4%EC%8A%B5%EA%B5%90%EC%95%88.md" target="_blank" rel="noopener">요약 (MD)</a></div>
+</article>
+<article class="card" data-s="한국법령 mcp — 실습교안 국가법령정보 mcp를 claude code에 연결해 법령을 검색·활용하는 실습교안. 한국법령_mcp_실습교안.html 한국법령_mcp_실습교안.md 2026-12-11">
+  <div class="card-top"><span class="date">2026-12-11</span></div>
+  <h3>한국법령 MCP — 실습교안</h3>
+  <p>국가법령정보 MCP를 Claude Code에 연결해 법령을 검색·활용하는 실습교안.</p>
+  <div class="actions"><a class="btn primary" href="guides/%ED%95%9C%EA%B5%AD%EB%B2%95%EB%A0%B9_MCP_%EC%8B%A4%EC%8A%B5%EA%B5%90%EC%95%88.html" target="_blank" rel="noopener">교안 열기 (HTML)</a><a class="btn ghost" href="guides/%ED%95%9C%EA%B5%AD%EB%B2%95%EB%A0%B9_MCP_%EC%8B%A4%EC%8A%B5%EA%B5%90%EC%95%88.md" target="_blank" rel="noopener">요약 (MD)</a></div>
+</article>
+<article class="card" data-s="windows 경로 가이드 카드 windows 파일 경로·powershell 명령 실습용 카드형 교안. windows_path_guide_cards_20261210.html  2026-12-10">
+  <div class="card-top"><span class="date">2026-12-10</span></div>
+  <h3>Windows 경로 가이드 카드</h3>
+  <p>Windows 파일 경로·PowerShell 명령 실습용 카드형 교안.</p>
+  <div class="actions"><a class="btn primary" href="guides/windows_path_guide_cards_20261210.html" target="_blank" rel="noopener">교안 열기 (HTML)</a></div>
+</article>
+<article class="card" data-s="claude code cli 실습교안 (powershell) windows powershell에서 claude code cli를 다루는 실습교안. claude_code_cli_실습교안_powershell.html  2026-12-10">
+  <div class="card-top"><span class="date">2026-12-10</span></div>
+  <h3>Claude Code CLI 실습교안 (PowerShell)</h3>
+  <p>Windows PowerShell에서 Claude Code CLI를 다루는 실습교안.</p>
+  <div class="actions"><a class="btn primary" href="guides/Claude_Code_CLI_%EC%8B%A4%EC%8A%B5%EA%B5%90%EC%95%88_PowerShell.html" target="_blank" rel="noopener">교안 열기 (HTML)</a></div>
+</article>
+<article class="card" data-s="claude code 홈페이지 제작 실습교안 claude code로 홈페이지를 직접 만들어 보는 실습교안. claude_code_홈페이지_제작_실습교안.html  2026-12-10">
+  <div class="card-top"><span class="date">2026-12-10</span></div>
+  <h3>Claude Code 홈페이지 제작 실습교안</h3>
+  <p>Claude Code로 홈페이지를 직접 만들어 보는 실습교안.</p>
+  <div class="actions"><a class="btn primary" href="guides/Claude_Code_%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_%EC%A0%9C%EC%9E%91_%EC%8B%A4%EC%8A%B5%EA%B5%90%EC%95%88.html" target="_blank" rel="noopener">교안 열기 (HTML)</a></div>
+</article>
+<article class="card" data-s="claude code 홈페이지 제작 실습교안 — 햇살카페 예제 카페 홈페이지(`햇살카페`)를 예제로 만든 홈페이지 제작 실습교안. claude_code_홈페이지_제작_실습교안_햇살카페.html  2026-12-10">
+  <div class="card-top"><span class="date">2026-12-10</span></div>
+  <h3>Claude Code 홈페이지 제작 실습교안 — 햇살카페 예제</h3>
+  <p>카페 홈페이지(`햇살카페`)를 예제로 만든 홈페이지 제작 실습교안.</p>
+  <div class="actions"><a class="btn primary" href="guides/Claude_Code_%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_%EC%A0%9C%EC%9E%91_%EC%8B%A4%EC%8A%B5%EA%B5%90%EC%95%88_%ED%96%87%EC%82%B4%EC%B9%B4%ED%8E%98.html" target="_blank" rel="noopener">교안 열기 (HTML)</a></div>
+</article>
+<article class="card" data-s="sculta 3d 모델링 실습교안 sculta로 3d 모델링을 실습하는 교안. sculta_3d_모델링_실습교안.html  2026-12-10">
+  <div class="card-top"><span class="date">2026-12-10</span></div>
+  <h3>Sculta 3D 모델링 실습교안</h3>
+  <p>Sculta로 3D 모델링을 실습하는 교안.</p>
+  <div class="actions"><a class="btn primary" href="guides/Sculta_3D_%EB%AA%A8%EB%8D%B8%EB%A7%81_%EC%8B%A4%EC%8A%B5%EA%B5%90%EC%95%88.html" target="_blank" rel="noopener">교안 열기 (HTML)</a></div>
+</article>
+    </div>
+  </section>
+
+  <section id="cards">
+    <h2>🎨 카드뉴스</h2>
+    <p class="sub">낱장 카드뉴스는 번호를 눌러 각 장을 열 수 있습니다.</p>
+    <div class="grid">
+<article class="card" data-s="리누스 토르발스 카드뉴스 리눅스·git 창시자 리누스 토르발스 이야기 8장 (4:5 인스타 규격). linus_torvalds_card_ 카드뉴스 card 2026-12-16">
+  <div class="card-top"><span class="date">2026-12-16</span><span class="count">8장</span></div>
+  <h3>리누스 토르발스 카드뉴스</h3>
+  <p>리눅스·Git 창시자 리누스 토르발스 이야기 8장 (4:5 인스타 규격).</p>
+  <div class="chips"><a class="chip" href="guides/linus_torvalds_card_01.png" target="_blank" rel="noopener">01</a><a class="chip" href="guides/linus_torvalds_card_02.png" target="_blank" rel="noopener">02</a><a class="chip" href="guides/linus_torvalds_card_03.png" target="_blank" rel="noopener">03</a><a class="chip" href="guides/linus_torvalds_card_04.png" target="_blank" rel="noopener">04</a><a class="chip" href="guides/linus_torvalds_card_05.png" target="_blank" rel="noopener">05</a><a class="chip" href="guides/linus_torvalds_card_06.png" target="_blank" rel="noopener">06</a><a class="chip" href="guides/linus_torvalds_card_07.png" target="_blank" rel="noopener">07</a><a class="chip" href="guides/linus_torvalds_card_08.png" target="_blank" rel="noopener">08</a></div>
+</article>
+<article class="card" data-s="chatgpt 스카이다이브 카드뉴스 챗gpt 새 기능 스카이다이브(skydive) 카드뉴스 8장. skydive_card_ 카드뉴스 card 2026-12-15">
+  <div class="card-top"><span class="date">2026-12-15</span><span class="count">8장</span></div>
+  <h3>ChatGPT 스카이다이브 카드뉴스</h3>
+  <p>챗GPT 새 기능 스카이다이브(SkyDive) 카드뉴스 8장.</p>
+  <div class="chips"><a class="chip" href="guides/skydive_card_01.png" target="_blank" rel="noopener">01</a><a class="chip" href="guides/skydive_card_02.png" target="_blank" rel="noopener">02</a><a class="chip" href="guides/skydive_card_03.png" target="_blank" rel="noopener">03</a><a class="chip" href="guides/skydive_card_04.png" target="_blank" rel="noopener">04</a><a class="chip" href="guides/skydive_card_05.png" target="_blank" rel="noopener">05</a><a class="chip" href="guides/skydive_card_06.png" target="_blank" rel="noopener">06</a><a class="chip" href="guides/skydive_card_07.png" target="_blank" rel="noopener">07</a><a class="chip" href="guides/skydive_card_08.png" target="_blank" rel="noopener">08</a></div>
+</article>
+<article class="card" data-s="창업·자영업 카드뉴스 창업·자영업 관련 카드뉴스 8장. startup_self_employment_card_ 카드뉴스 card 2026-12-14">
+  <div class="card-top"><span class="date">2026-12-14</span><span class="count">8장</span></div>
+  <h3>창업·자영업 카드뉴스</h3>
+  <p>창업·자영업 관련 카드뉴스 8장.</p>
+  <div class="chips"><a class="chip" href="guides/startup_self_employment_card_01.png" target="_blank" rel="noopener">01</a><a class="chip" href="guides/startup_self_employment_card_02.png" target="_blank" rel="noopener">02</a><a class="chip" href="guides/startup_self_employment_card_03.png" target="_blank" rel="noopener">03</a><a class="chip" href="guides/startup_self_employment_card_04.png" target="_blank" rel="noopener">04</a><a class="chip" href="guides/startup_self_employment_card_05.png" target="_blank" rel="noopener">05</a><a class="chip" href="guides/startup_self_employment_card_06.png" target="_blank" rel="noopener">06</a><a class="chip" href="guides/startup_self_employment_card_07.png" target="_blank" rel="noopener">07</a><a class="chip" href="guides/startup_self_employment_card_08.png" target="_blank" rel="noopener">08</a></div>
+</article>
+<article class="card" data-s="1~5조 미니프로젝트 에디토리얼 miniproject team editorial 2026-12-12">
+  <div class="card-top"><span class="date">2026-12-12</span><span class="count">5장</span></div>
+  <h3>1~5조 미니프로젝트 에디토리얼</h3>
+  <p>1차 미니프로젝트 조별 결과를 에디토리얼 형식으로 정리한 이미지.</p>
+  <div class="chips"><a class="chip" href="guides/miniproject_team1_editorial_20261212.png" target="_blank" rel="noopener">1조</a><a class="chip" href="guides/miniproject_team2_editorial_20261212.png" target="_blank" rel="noopener">2조</a><a class="chip" href="guides/miniproject_team3_editorial_20261212.png" target="_blank" rel="noopener">3조</a><a class="chip" href="guides/miniproject_team4_editorial_20261212.png" target="_blank" rel="noopener">4조</a><a class="chip" href="guides/miniproject_team5_editorial_20261212.png" target="_blank" rel="noopener">5조</a></div>
+</article>
+    </div>
+  </section>
+
+  <section id="info">
+    <h2>🖼️ 인포그래픽 · 포스터</h2>
+    <p class="sub">한 장으로 정리한 인포그래픽·포스터·카드뉴스 시트입니다.</p>
+    <div class="grid">
+<article class="card compact" data-s="ai 데이터 저널리스트 교육수요조사 통계 인포그래픽 응답 20명 문항별 통계 요약 한 장. ai_저널리스트_교육수요조사_통계인포그래픽_20261212.png 2026-12-12 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-12</span></div>
+  <h3>AI 데이터 저널리스트 교육수요조사 통계 인포그래픽</h3>
+  <p>응답 20명 문항별 통계 요약 한 장.</p>
+  <div class="actions"><a class="btn ghost" href="guides/AI_%EC%A0%80%EB%84%90%EB%A6%AC%EC%8A%A4%ED%8A%B8_%EA%B5%90%EC%9C%A1%EC%88%98%EC%9A%94%EC%A1%B0%EC%82%AC_%ED%86%B5%EA%B3%84%EC%9D%B8%ED%8F%AC%EA%B7%B8%EB%9E%98%ED%94%BD_20261212.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="ai 에이전트·오픈소스 라이선스 가이드 mit·apache 2.0 등 라이선스 구분 한 장. ai_agent_license_guide_20261212.png 2026-12-12 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-12</span></div>
+  <h3>AI 에이전트·오픈소스 라이선스 가이드</h3>
+  <p>MIT·Apache 2.0 등 라이선스 구분 한 장.</p>
+  <div class="actions"><a class="btn ghost" href="guides/ai_agent_license_guide_20261212.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="ai 영상 저작물 저작권 가이드 한국저작권위원회 안내서·유튜브 정책 반영. ai_video_copyright_guide_20261212.png 2026-12-12 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-12</span></div>
+  <h3>AI 영상 저작물 저작권 가이드</h3>
+  <p>한국저작권위원회 안내서·유튜브 정책 반영.</p>
+  <div class="actions"><a class="btn ghost" href="guides/ai_video_copyright_guide_20261212.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="claude mcp·스킬 가이드 claude desktop·code의 mcp와 스킬 설명 한 장. claude_mcp_skill_guide_20261214.png 2026-12-14 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-14</span></div>
+  <h3>Claude MCP·스킬 가이드</h3>
+  <p>Claude Desktop·Code의 MCP와 스킬 설명 한 장.</p>
+  <div class="actions"><a class="btn ghost" href="guides/claude_mcp_skill_guide_20261214.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="claude code 2가지 업그레이드 — 한 장 요약 you should know 모드 · 오토 핸드오프 요약. claude_code_2upgrades_onepage_20261211.png 2026-12-11 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-11</span></div>
+  <h3>Claude Code 2가지 업그레이드 — 한 장 요약</h3>
+  <p>You should know 모드 · 오토 핸드오프 요약.</p>
+  <div class="actions"><a class="btn ghost" href="guides/claude_code_2upgrades_onepage_20261211.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="claude code 2가지 업그레이드 — 카드뉴스 시트 낱장 카드뉴스 8장 미리보기 시트. claude_code_upgrade_card_sheet.png 2026-12-11 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-11</span></div>
+  <h3>Claude Code 2가지 업그레이드 — 카드뉴스 시트</h3>
+  <p>낱장 카드뉴스 8장 미리보기 시트.</p>
+  <div class="actions"><a class="btn ghost" href="guides/claude_code_upgrade_card_sheet.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="github ai top 5 — 카드뉴스 시트 낱장 카드뉴스 8장 미리보기 시트. github_ai_top5_card_sheet.png 2026-12-11 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-11</span></div>
+  <h3>GitHub AI Top 5 — 카드뉴스 시트</h3>
+  <p>낱장 카드뉴스 8장 미리보기 시트.</p>
+  <div class="actions"><a class="btn ghost" href="guides/github_ai_top5_card_sheet.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="딜로이트 ai 카드뉴스 시트 딜로이트 ai 리포트 카드뉴스 미리보기 시트. deloitte_ai_cardnews_sheet_20261211.png 2026-12-11 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-11</span></div>
+  <h3>딜로이트 AI 카드뉴스 시트</h3>
+  <p>딜로이트 AI 리포트 카드뉴스 미리보기 시트.</p>
+  <div class="actions"><a class="btn ghost" href="guides/deloitte_ai_cardnews_sheet_20261211.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="보배드림 ai 소송 카드뉴스 시트 ai 관련 소송 카드뉴스 미리보기 시트. bobae_ai_lawsuit_card_sheet_20261211.png 2026-12-11 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-11</span></div>
+  <h3>보배드림 AI 소송 카드뉴스 시트</h3>
+  <p>AI 관련 소송 카드뉴스 미리보기 시트.</p>
+  <div class="actions"><a class="btn ghost" href="guides/bobae_ai_lawsuit_card_sheet_20261211.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="보배드림 ai 소송 스케치노트 포스터 스케치노트 형식 포스터. bobaedream_ai_lawsuit_sketchnote_poster_20261211.png 2026-12-11 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-11</span></div>
+  <h3>보배드림 AI 소송 스케치노트 포스터</h3>
+  <p>스케치노트 형식 포스터.</p>
+  <div class="actions"><a class="btn ghost" href="guides/bobaedream_ai_lawsuit_sketchnote_poster_20261211.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="planstart 에이전트 — ipad 스케치 포스터 ipad 스케치 스타일 포스터. planstart_agents_ipad_sketch_poster_20261211.png 2026-12-11 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-11</span></div>
+  <h3>PlanStart 에이전트 — iPad 스케치 포스터</h3>
+  <p>iPad 스케치 스타일 포스터.</p>
+  <div class="actions"><a class="btn ghost" href="guides/planstart_agents_ipad_sketch_poster_20261211.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="미니프로젝트 1차 회의 안내 1차 미니프로젝트 회의 안내 이미지. mini_project_meeting_1st_20261211.png 2026-12-11 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-11</span></div>
+  <h3>미니프로젝트 1차 회의 안내</h3>
+  <p>1차 미니프로젝트 회의 안내 이미지.</p>
+  <div class="actions"><a class="btn ghost" href="guides/mini_project_meeting_1st_20261211.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="광고 따라하기 예시 — 포스터 광고 따라하기 수업 예시 포스터. 광고따라하기_예시_포스터_20261212.png 2026-12-12 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-12</span></div>
+  <h3>광고 따라하기 예시 — 포스터</h3>
+  <p>광고 따라하기 수업 예시 포스터.</p>
+  <div class="actions"><a class="btn ghost" href="guides/%EA%B4%91%EA%B3%A0%EB%94%B0%EB%9D%BC%ED%95%98%EA%B8%B0_%EC%98%88%EC%8B%9C_%ED%8F%AC%EC%8A%A4%ED%84%B0_20261212.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="광고 따라하기 예시 — 릴스 3장면 광고 따라하기 수업 예시 3장면. 광고따라하기_예시_릴스_3장면_20261212.png 2026-12-12 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-12</span></div>
+  <h3>광고 따라하기 예시 — 릴스 3장면</h3>
+  <p>광고 따라하기 수업 예시 3장면.</p>
+  <div class="actions"><a class="btn ghost" href="guides/%EA%B4%91%EA%B3%A0%EB%94%B0%EB%9D%BC%ED%95%98%EA%B8%B0_%EC%98%88%EC%8B%9C_%EB%A6%B4%EC%8A%A4_3%EC%9E%A5%EB%A9%B4_20261212.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="윤리 이야기 포트레이트 시트 저널리즘 윤리 이야기용 포트레이트 시트. ethics_story_portrait_sheet_20261211.png 2026-12-11 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-11</span></div>
+  <h3>윤리 이야기 포트레이트 시트</h3>
+  <p>저널리즘 윤리 이야기용 포트레이트 시트.</p>
+  <div class="actions"><a class="btn ghost" href="guides/ethics_story_portrait_sheet_20261211.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="pixabay cdn 개념 정리 이미지 이미지 cdn 개념 설명 이미지. pixabay_cdn_concept_20261211.png 2026-12-11 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-11</span></div>
+  <h3>Pixabay CDN 개념 정리 이미지</h3>
+  <p>이미지 CDN 개념 설명 이미지.</p>
+  <div class="actions"><a class="btn ghost" href="guides/pixabay_cdn_concept_20261211.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="창업·자영업 카드뉴스 시트 낱장 카드뉴스 8장 미리보기 시트. startup_self_employment_sheet.png 2026-12-14 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-14</span></div>
+  <h3>창업·자영업 카드뉴스 시트</h3>
+  <p>낱장 카드뉴스 8장 미리보기 시트.</p>
+  <div class="actions"><a class="btn ghost" href="guides/startup_self_employment_sheet.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+<article class="card compact" data-s="windows 경로 가이드 카드 시트 windows 경로 가이드 카드 미리보기 시트. windows_path_guide_card_sheet_20261210.png 2026-12-10 인포그래픽 infographic">
+  <div class="card-top"><span class="date">2026-12-10</span></div>
+  <h3>Windows 경로 가이드 카드 시트</h3>
+  <p>Windows 경로 가이드 카드 미리보기 시트.</p>
+  <div class="actions"><a class="btn ghost" href="guides/windows_path_guide_card_sheet_20261210.png" target="_blank" rel="noopener">이미지 열기 (PNG)</a></div>
+</article>
+    </div>
+  </section>
+
+  <section id="other">
+    <h2>🎬 예제 · 시트 이미지</h2>
+    <p class="sub">영상·스토리보드·예제 미리보기 시트 이미지 모음입니다.</p>
+    <ul class="filelist">
+<li data-s="인스타 프로필 브레이크아웃 시작 프레임 ig_profile_breakout_start_frame.png 2026-12-16 시트 sheet"><a href="guides/ig_profile_breakout_start_frame.png" target="_blank" rel="noopener">인스타 프로필 브레이크아웃 시작 프레임</a><span class="meta">2026-12-16 · 995 KB</span></li>
+<li data-s="자이언트 에디토리얼 예시 4컷 giant_editorial_example_4cut.jpg 2026-12-14 시트 sheet"><a href="guides/giant_editorial_example_4cut.jpg" target="_blank" rel="noopener">자이언트 에디토리얼 예시 4컷</a><span class="meta">2026-12-14 · 363 KB</span></li>
+<li data-s="8앵글 릴스 스토리보드 시트 storyboard_8angles_reel_sheet_20261213.png 2026-12-13 시트 sheet"><a href="guides/storyboard_8angles_reel_sheet_20261213.png" target="_blank" rel="noopener">8앵글 릴스 스토리보드 시트</a><span class="meta">2026-12-13 · 4.9 MB</span></li>
+<li data-s="8앵글 스토리보드 시트 storyboard_8angles_sheet_20261213.png 2026-12-13 시트 sheet"><a href="guides/storyboard_8angles_sheet_20261213.png" target="_blank" rel="noopener">8앵글 스토리보드 시트</a><span class="meta">2026-12-13 · 4.9 MB</span></li>
+<li data-s="mbc 뉴스데스크 프리뷰 시트 mbc_newsdesk_preview_sheet_20261213.png 2026-12-13 시트 sheet"><a href="guides/mbc_newsdesk_preview_sheet_20261213.png" target="_blank" rel="noopener">MBC 뉴스데스크 프리뷰 시트</a><span class="meta">2026-12-13 · 1.8 MB</span></li>
+<li data-s="레드 23 앵글 코드 시트 red23_angle_codes_sheet_20261213.png 2026-12-13 시트 sheet"><a href="guides/red23_angle_codes_sheet_20261213.png" target="_blank" rel="noopener">레드 23 앵글 코드 시트</a><span class="meta">2026-12-13 · 2.5 MB</span></li>
+<li data-s="블랙 23 자이언트 에디토리얼 시트 black23_giant_editorial_sheet_20261213.png 2026-12-13 시트 sheet"><a href="guides/black23_giant_editorial_sheet_20261213.png" target="_blank" rel="noopener">블랙 23 자이언트 에디토리얼 시트</a><span class="meta">2026-12-13 · 2.7 MB</span></li>
+<li data-s="블루 23 캐릭터 시트 character_sheet_blue23_blonde_20261213.png 2026-12-13 시트 sheet"><a href="guides/character_sheet_blue23_blonde_20261213.png" target="_blank" rel="noopener">블루 23 캐릭터 시트</a><span class="meta">2026-12-13 · 4.3 MB</span></li>
+<li data-s="자이언트 에디토리얼 릴스 시트 giant_editorial_reel_sheet_20261213.png 2026-12-13 시트 sheet"><a href="guides/giant_editorial_reel_sheet_20261213.png" target="_blank" rel="noopener">자이언트 에디토리얼 릴스 시트</a><span class="meta">2026-12-13 · 2.7 MB</span></li>
+<li data-s="텔레스트레이터 라인 적용 시트 telestrator_lines_applied_sheet_20261213.png 2026-12-13 시트 sheet"><a href="guides/telestrator_lines_applied_sheet_20261213.png" target="_blank" rel="noopener">텔레스트레이터 라인 적용 시트</a><span class="meta">2026-12-13 · 2.6 MB</span></li>
+<li data-s="효과 스토리 포털 릴스 시트 effects_story_portal_reel_sheet_20261213.png 2026-12-13 시트 sheet"><a href="guides/effects_story_portal_reel_sheet_20261213.png" target="_blank" rel="noopener">효과 스토리 포털 릴스 시트</a><span class="meta">2026-12-13 · 2.8 MB</span></li>
+<li data-s="coreclass 모션 3컷 시트 coreclass_motion_3photos_sheet_20261212.png 2026-12-12 시트 sheet"><a href="guides/coreclass_motion_3photos_sheet_20261212.png" target="_blank" rel="noopener">CoreClass 모션 3컷 시트</a><span class="meta">2026-12-12 · 1.5 MB</span></li>
+<li data-s="brighten 화장품 광고 v3 시트 brighten_cosmetic_ad_v3_sheet_20261212.png 2026-12-12 시트 sheet"><a href="guides/brighten_cosmetic_ad_v3_sheet_20261212.png" target="_blank" rel="noopener">brighten 화장품 광고 v3 시트</a><span class="meta">2026-12-12 · 2.4 MB</span></li>
+<li data-s="도트르 카페 30초 광고 v3 트렌드 시트 doutor_cafe_ad_30s_v3_trend_sheet_20261212.png 2026-12-12 시트 sheet"><a href="guides/doutor_cafe_ad_30s_v3_trend_sheet_20261212.png" target="_blank" rel="noopener">도트르 카페 30초 광고 v3 트렌드 시트</a><span class="meta">2026-12-12 · 4.6 MB</span></li>
+<li data-s="럭셔리 캠페인 릴스 시트 luxury_campaign_reel_sheet_20261212.png 2026-12-12 시트 sheet"><a href="guides/luxury_campaign_reel_sheet_20261212.png" target="_blank" rel="noopener">럭셔리 캠페인 릴스 시트</a><span class="meta">2026-12-12 · 2.6 MB</span></li>
+<li data-s="레드 ev 미니밴 핑크 광고 시트 red_ev_minivan_pink_ad_sheet_20261212.png 2026-12-12 시트 sheet"><a href="guides/red_ev_minivan_pink_ad_sheet_20261212.png" target="_blank" rel="noopener">레드 EV 미니밴 핑크 광고 시트</a><span class="meta">2026-12-12 · 5.2 MB</span></li>
+<li data-s="빌라 에르바티움 광고 영상 시트 villa_erbatium_ad_video_sheet_20261212.png 2026-12-12 시트 sheet"><a href="guides/villa_erbatium_ad_video_sheet_20261212.png" target="_blank" rel="noopener">빌라 에르바티움 광고 영상 시트</a><span class="meta">2026-12-12 · 3.5 MB</span></li>
+<li data-s="빌라 에르바티움 발화 광고 시트 villa_erbatium_speaking_ad_sheet_20261212.png 2026-12-12 시트 sheet"><a href="guides/villa_erbatium_speaking_ad_sheet_20261212.png" target="_blank" rel="noopener">빌라 에르바티움 발화 광고 시트</a><span class="meta">2026-12-12 · 4.9 MB</span></li>
+<li data-s="빌라 에르바티움 밝은 톤 광고 시트 villa_erbatium_bright_ad_sheet_20261212.png 2026-12-12 시트 sheet"><a href="guides/villa_erbatium_bright_ad_sheet_20261212.png" target="_blank" rel="noopener">빌라 에르바티움 밝은 톤 광고 시트</a><span class="meta">2026-12-12 · 5.2 MB</span></li>
+<li data-s="빌라 에르바티움 핑크 광고 v2 시트 villa_erbatium_pink_ad_v2_sheet_20261212.png 2026-12-12 시트 sheet"><a href="guides/villa_erbatium_pink_ad_v2_sheet_20261212.png" target="_blank" rel="noopener">빌라 에르바티움 핑크 광고 v2 시트</a><span class="meta">2026-12-12 · 5.2 MB</span></li>
+<li data-s="샌프란시스코 케이블카 10앵글 스토리보드 sf_cablecar_10angles_storyboard_20261212.png 2026-12-12 시트 sheet"><a href="guides/sf_cablecar_10angles_storyboard_20261212.png" target="_blank" rel="noopener">샌프란시스코 케이블카 10앵글 스토리보드</a><span class="meta">2026-12-12 · 13.6 MB</span></li>
+<li data-s="어썸 스킬 가로 시트 awesome_skills_landscape_sheet_20261212.png 2026-12-12 시트 sheet"><a href="guides/awesome_skills_landscape_sheet_20261212.png" target="_blank" rel="noopener">어썸 스킬 가로 시트</a><span class="meta">2026-12-12 · 1.8 MB</span></li>
+<li data-s="어썸 스킬 세로 시트 awesome_skills_portrait_sheet_20261212.png 2026-12-12 시트 sheet"><a href="guides/awesome_skills_portrait_sheet_20261212.png" target="_blank" rel="noopener">어썸 스킬 세로 시트</a><span class="meta">2026-12-12 · 1.0 MB</span></li>
+<li data-s="에디터 스킬 8컷 시트 editor_skill_8photos_sheet_20261212.png 2026-12-12 시트 sheet"><a href="guides/editor_skill_8photos_sheet_20261212.png" target="_blank" rel="noopener">에디터 스킬 8컷 시트</a><span class="meta">2026-12-12 · 2.6 MB</span></li>
+<li data-s="웹사이트 효과 10종 시트 web_effects_10_sheet_20261212.png 2026-12-12 시트 sheet"><a href="guides/web_effects_10_sheet_20261212.png" target="_blank" rel="noopener">웹사이트 효과 10종 시트</a><span class="meta">2026-12-12 · 2.3 MB</span></li>
+<li data-s="커피커넥션 스킬 릴스 시트 coffeeconnection_skill_reel_sheet_20261212.png 2026-12-12 시트 sheet"><a href="guides/coffeeconnection_skill_reel_sheet_20261212.png" target="_blank" rel="noopener">커피커넥션 스킬 릴스 시트</a><span class="meta">2026-12-12 · 3.4 MB</span></li>
+<li data-s="포트레이트 6스타일 쇼케이스 시트 portrait_6styles_showcase_sheet_20261212.png 2026-12-12 시트 sheet"><a href="guides/portrait_6styles_showcase_sheet_20261212.png" target="_blank" rel="noopener">포트레이트 6스타일 쇼케이스 시트</a><span class="meta">2026-12-12 · 2.8 MB</span></li>
+<li data-s="claude 효과 모음 시트 alicia_claude_effects_sheet_20261211.png 2026-12-11 시트 sheet"><a href="guides/alicia_claude_effects_sheet_20261211.png" target="_blank" rel="noopener">Claude 효과 모음 시트</a><span class="meta">2026-12-11 · 4.3 MB</span></li>
+<li data-s="굿 와이프 3분 시트 good_wife_alicia_will_3min_sheet_20261211.png 2026-12-11 시트 sheet"><a href="guides/good_wife_alicia_will_3min_sheet_20261211.png" target="_blank" rel="noopener">굿 와이프 3분 시트</a><span class="meta">2026-12-11 · 3.3 MB</span></li>
+<li data-s="굿 와이프 분석 키프레임 good_wife_alicia_analysis_keyframe_20261211.png 2026-12-11 시트 sheet"><a href="guides/good_wife_alicia_analysis_keyframe_20261211.png" target="_blank" rel="noopener">굿 와이프 분석 키프레임</a><span class="meta">2026-12-11 · 1.9 MB</span></li>
+<li data-s="오사카 fooh 빌보드 키프레임 osaka_fooh_billboard_keyframe_20261211.png 2026-12-11 시트 sheet"><a href="guides/osaka_fooh_billboard_keyframe_20261211.png" target="_blank" rel="noopener">오사카 FOOH 빌보드 키프레임</a><span class="meta">2026-12-11 · 2.4 MB</span></li>
+<li data-s="오사카·교토 워크 3분 시트 osaka_kyoto_walk_3min_sheet_20261211.png 2026-12-11 시트 sheet"><a href="guides/osaka_kyoto_walk_3min_sheet_20261211.png" target="_blank" rel="noopener">오사카·교토 워크 3분 시트</a><span class="meta">2026-12-11 · 2.8 MB</span></li>
+<li data-s="파리 fooh 빌보드 키프레임 paris_fooh_billboard_keyframe_20261211.png 2026-12-11 시트 sheet"><a href="guides/paris_fooh_billboard_keyframe_20261211.png" target="_blank" rel="noopener">파리 FOOH 빌보드 키프레임</a><span class="meta">2026-12-11 · 2.3 MB</span></li>
+    </ul>
+  </section>
+
+  <section id="refs">
+    <h2>🔗 참고 링크 요약</h2>
+    <p class="sub">참고 링크와 거기서 만든 산출물을 짝지어 정리한 마크다운 문서입니다.</p>
+    <ul class="filelist">
+<li data-s="참고 링크·산출물 짝 정리 (2026-12-16) mbc_참고링크_요약_20261216.md 참고 링크"><a href="guides/MBC_%EC%B0%B8%EA%B3%A0%EB%A7%81%ED%81%AC_%EC%9A%94%EC%95%BD_20261216.md" target="_blank" rel="noopener">참고 링크·산출물 짝 정리 (2026-12-16)</a><span class="meta">4 KB</span></li>
+<li data-s="참고 링크·산출물 짝 정리 (2026-12-15) mbc_참고링크_요약_20261215.md 참고 링크"><a href="guides/MBC_%EC%B0%B8%EA%B3%A0%EB%A7%81%ED%81%AC_%EC%9A%94%EC%95%BD_20261215.md" target="_blank" rel="noopener">참고 링크·산출물 짝 정리 (2026-12-15)</a><span class="meta">3 KB</span></li>
+<li data-s="참고 링크·산출물 짝 정리 (2026-12-12~14) mbc_참고링크_요약_20261212-14.md 참고 링크"><a href="guides/MBC_%EC%B0%B8%EA%B3%A0%EB%A7%81%ED%81%AC_%EC%9A%94%EC%95%BD_20261212-14.md" target="_blank" rel="noopener">참고 링크·산출물 짝 정리 (2026-12-12~14)</a><span class="meta">5 KB</span></li>
+    </ul>
+  </section>
+
+  <div class="empty" id="empty">검색 결과가 없습니다. 다른 검색어로 찾아보세요.</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    MBC AI 교육 수업 자료 · 저장소 <a href="https://github.com/jungwonparis/mbc-ai" target="_blank" rel="noopener">github.com/jungwonparis/mbc-ai</a> · 대문 페이지 갱신 2026-12-18
+  </div>
+</footer>
+
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var items = Array.prototype.slice.call(document.querySelectorAll('[data-s]'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+  var empty = document.getElementById('empty');
+  function apply() {
+    var v = (q.value || '').trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function (el) {
+      var hit = !v || el.getAttribute('data-s').indexOf(v) !== -1;
+      el.hidden = !hit;
+      if (hit) shown++;
+    });
+    sections.forEach(function (sec) {
+      var any = Array.prototype.some.call(sec.querySelectorAll('[data-s]'), function (el) { return !el.hidden; });
+      sec.hidden = v && !any;
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  }
+  q.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>
